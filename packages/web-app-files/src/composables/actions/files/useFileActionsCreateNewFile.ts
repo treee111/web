@@ -27,6 +27,7 @@ import {
   useResourcesStore,
   useUserStore
 } from '@opencloud-eu/web-pkg'
+import { quickCreateExtensions } from '../../../helpers/quickCreate'
 
 export const useFileActionsCreateNewFile = () => {
   const { showMessage, showErrorMessage } = useMessages()
@@ -157,8 +158,8 @@ export const useFileActionsCreateNewFile = () => {
     })
   }
 
-  const actionsWithExtension = computed(() => {
-    const actions: { action: FileAction; appFileExtension: ApplicationFileExtension }[] = []
+  const actions = computed((): FileAction[] => {
+    const actions: FileAction[] = []
     // make sure there is only one action for a file extension/mime-type
     // if there are
     // - multiple ApplicationFileExtensions with priority
@@ -183,7 +184,7 @@ export const useFileActionsCreateNewFile = () => {
       const isExternalActionInVault = () =>
         appFileExtension.app?.startsWith('external-') && !!unref(currentFolder)?.isInVault
 
-      const action: FileAction = {
+      actions.push({
         name: 'create-new-file',
         icon: 'add',
         handler: (args) => handler(args, appFileExtension.extension, appFileExtension),
@@ -209,19 +210,16 @@ export const useFileActionsCreateNewFile = () => {
         class: 'oc-files-actions-create-new-file',
         ext: appFileExtension.extension,
         isExternal: appFileExtension.app?.startsWith('external-')
-      }
-      actions.push({ action, appFileExtension })
+      })
     }
 
     return actions
   })
 
-  const actions = computed(() => unref(actionsWithExtension).map(({ action }) => action))
-
   const quickCreateActions = computed(() =>
-    unref(actionsWithExtension)
-      .filter(({ appFileExtension }) => appFileExtension.newFileMenu.quickCreate)
-      .map(({ action }) => action)
+    quickCreateExtensions.flatMap((ext): FileAction[] =>
+      unref(actions).filter((action) => action.ext === ext)
+    )
   )
 
   return {

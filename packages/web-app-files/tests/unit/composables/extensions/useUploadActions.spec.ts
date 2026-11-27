@@ -47,12 +47,12 @@ describe('useUploadActions', () => {
           mock<ApplicationFileExtension>({
             app: 'text-editor',
             extension: 'ocnote',
-            newFileMenu: { menuTitle: vi.fn(), quickCreate: true }
+            newFileMenu: { menuTitle: vi.fn() }
           }),
           mock<ApplicationFileExtension>({
             app: 'text-editor',
             extension: 'txt',
-            newFileMenu: { menuTitle: vi.fn(), quickCreate: false }
+            newFileMenu: { menuTitle: vi.fn() }
           })
         ]
 

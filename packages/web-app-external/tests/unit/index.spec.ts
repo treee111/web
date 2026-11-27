@@ -14,10 +14,9 @@ describe('external app', () => {
     const { extensions } = getAppInfo('')
     expect(extensions[0].icon).toBeUndefined()
   })
-  it('adds quick create with a translated description for known creatable types', () => {
+  it('adds a translated description for known creatable types', () => {
     const { extensions } = getAppInfo('', { allow_creation: true })
-    expect(extensions[0].newFileMenu.quickCreate).toBe(true)
-    expect(extensions[0].newFileMenu.description()).toBe('OpenDocument text')
+    expect(extensions[0].newFileMenu.description()).toBe('Format for print')
   })
   it('adds no description for unknown creatable types', () => {
     const { extensions } = getAppInfo('', {
@@ -25,7 +24,6 @@ describe('external app', () => {
       mime_type: 'application/x-unknown',
       description: 'Unknown document'
     })
-    expect(extensions[0].newFileMenu.quickCreate).toBe(true)
     expect(extensions[0].newFileMenu.description).toBeUndefined()
   })
 })

@@ -70,7 +70,6 @@ export default defineWebApplication({
           ...(mimeType.allow_creation && {
             newFileMenu: {
               menuTitle: () => mimeType.name,
-              quickCreate: true,
               ...(description && { description })
             }
           }),
