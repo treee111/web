@@ -3,7 +3,8 @@ import {
   CustomComponentExtension,
   Extension,
   FloatingActionButtonExtension,
-  NavItem
+  NavItem,
+  useSidebarNavStore
 } from '@opencloud-eu/web-pkg'
 import SidebarNav from '../../../../src/components/SidebarNav/SidebarNav.vue'
 import sidebarNavItemFixtures from '../../../__fixtures__/sidebarNavItems'
@@ -28,6 +29,16 @@ describe('OcSidebarNav', () => {
     expect(wrapper.html()).toMatchSnapshot()
   })
 
+  it('is as wide as the user dragged it', async () => {
+    const { wrapper } = getWrapper()
+    const aside = wrapper.find('#web-nav-sidebar')
+    expect(aside.attributes('style')).toContain('min-width: 230px; max-width: 230px')
+
+    useSidebarNavStore().setWidth(320)
+    await wrapper.vm.$nextTick()
+
+    expect(aside.attributes('style')).toContain('min-width: 320px; max-width: 320px')
+  })
   describe('dynamic extension points', () => {
     it('renders extensions for the main extension point', () => {
       const { wrapper } = getWrapper({
